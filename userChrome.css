@@ -1,0 +1,88 @@
+:root,
+body,
+* {
+  --uc-background-color: #1e1e1f;
+  --uc-border-color: rgba(28, 27, 34, 0.5);
+  --uc-text-color: rgb(255, 255, 255);
+  --uc-border-radius: 10px;
+  --uc-selected: rgba(0, 0, 0, 1);
+  --uc-hover: rgba(0, 0, 0, 0.7);
+}
+
+#context-take-screenshot #context-sep-screenshots,
+#context-sendimage,
+#context-setDesktopBackground,
+#context-sep-setbackground,
+#context-openlinkinusercontext-menu {
+  display: none !important;
+}
+
+#context-pocket,
+#context-savelinktopocket,
+#tabContextMenu #context_duplicateTab,
+#tabContextMenu #context_duplicateTabs,
+#tabContextMenu #context_bookmarkSelectedTabs {
+  display: none !important;
+}
+
+menupopup,
+panel {
+  --panel-background: #1e1e1f !important;
+  --panel-color: red !important;
+  --panel-border-radius: 12px !important;
+  --panel-border-color: var(--uc-border-color) !important;
+  --panel-shadow: 0 0 var(---uc-border-color) hsla(0, 0%, 0%, 0.2);
+}
+
+menuitem,
+menupopup > menu {
+  border-radius: 8px !important;
+  padding: 8px 12px !important;
+}
+
+menuitem:hover,
+menupopup > menu:hover,
+menuitem:focus,
+menupopup > menu:focus,
+menuitem:focus-visible,
+menupopup > menu:focus-visible,
+menuitem:active,
+menupopup > menu:active {
+  background-color: #343435 !important;
+  color: var(--uc-text-color) !important;
+}
+
+menuseparator {
+  display: none !important;
+}
+
+menu:where([_moz-menuactive="true"]:not([disabled="true"])),
+menuitem:where([_moz-menuactive="true"]:not([disabled="true"])) {
+  background-color: var(--uc-selected) !important;
+  color: var(--uc-text-color) !important;
+}
+
+#context-stripOnShareLink,
+#context-sendlinktodevice,
+#context-translate-selection,
+#frame-sep,
+#context-sep-sendlinktodevice,
+#context-print-selection,
+#context-take-screenshot,
+#context-sep-screenshots,
+#context-sep-selectall,
+#context-copy-link-to-highlight,
+#context-copy-clean-link-to-highlight,
+#context-inspect-a11y,
+#context-sendvideo,
+#context-bookmarklink,
+#context-savelink,
+#context-sendimage,
+#context-setDesktopBackground,
+#context-sep-setbackground,
+#context-bookmarkpage,
+#spell-separator,
+#spell-check-enabled,
+#spell-dictionaries {
+  display: none !important;
+}
