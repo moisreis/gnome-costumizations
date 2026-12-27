@@ -1,43 +1,39 @@
 :root,
 body,
 * {
-  --uc-background-color: #1e1e1f;
-  --uc-border-color: rgba(28, 27, 34, 0.5);
-  --uc-text-color: rgb(255, 255, 255);
-  --uc-border-radius: 10px;
-  --uc-selected: rgba(0, 0, 0, 1);
-  --uc-hover: rgba(0, 0, 0, 0.7);
+  --uc-border-color: transparent;
+  --uc-border-radius: 12px;
+
+  --panel-background-color: #ffffff;
+  --uc-text: #35353a;
+  --uc-hover: #ebebeb;
+  --uc-selected: #ebebeb;
 }
 
-#context-take-screenshot #context-sep-screenshots,
-#context-sendimage,
-#context-setDesktopBackground,
-#context-sep-setbackground,
-#context-openlinkinusercontext-menu {
-  display: none !important;
-}
-
-#context-pocket,
-#context-savelinktopocket,
-#tabContextMenu #context_duplicateTab,
-#tabContextMenu #context_duplicateTabs,
-#tabContextMenu #context_bookmarkSelectedTabs {
-  display: none !important;
+@media (prefers-color-scheme: dark) {
+  :root,
+  body,
+  * {
+    --panel-background-color: #36363a;
+    --uc-text: #f2f2f2;
+    --uc-hover: #4a4a4d;
+    --uc-selected: #4a4a4d;
+  }
 }
 
 menupopup,
 panel {
-  --panel-background: #1e1e1f !important;
-  --panel-color: red !important;
-  --panel-border-radius: 12px !important;
+  --panel-background: var(--panel-background-color) !important;
+  --panel-color: var(--uc-text) !important;
+  --panel-border-radius: var(--uc-border-radius) !important;
   --panel-border-color: var(--uc-border-color) !important;
-  --panel-shadow: 0 0 var(---uc-border-color) hsla(0, 0%, 0%, 0.2);
 }
 
 menuitem,
 menupopup > menu {
   border-radius: 8px !important;
   padding: 8px 12px !important;
+  color: var(--uc-text) !important;
 }
 
 menuitem:hover,
@@ -47,19 +43,15 @@ menupopup > menu:focus,
 menuitem:focus-visible,
 menupopup > menu:focus-visible,
 menuitem:active,
-menupopup > menu:active {
-  background-color: #343435 !important;
-  color: var(--uc-text-color) !important;
+menupopup > menu:active,
+menu:where([_moz-menuactive="true"]:not([disabled="true"])),
+menuitem:where([_moz-menuactive="true"]:not([disabled="true"])) {
+  background-color: var(--uc-hover) !important;
+  color: var(--uc-text) !important;
 }
 
 menuseparator {
   display: none !important;
-}
-
-menu:where([_moz-menuactive="true"]:not([disabled="true"])),
-menuitem:where([_moz-menuactive="true"]:not([disabled="true"])) {
-  background-color: var(--uc-selected) !important;
-  color: var(--uc-text-color) !important;
 }
 
 #context-stripOnShareLink,
@@ -84,5 +76,9 @@ menuitem:where([_moz-menuactive="true"]:not([disabled="true"])) {
 #spell-separator,
 #spell-check-enabled,
 #spell-dictionaries {
+  display: none !important;
+}
+
+#ublock0_raymondhill_net-menuitem-_uBlock0-blockElement {
   display: none !important;
 }
